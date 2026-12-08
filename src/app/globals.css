@@ -1,0 +1,118 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/*
+ * Haraya Coffee Co. design tokens. Components use only these names (bg-paper, text-roast, bg-primary …);
+ * no hex values outside this file. See DESIGN.md.
+ */
+:root {
+  /* Brand palette */
+  --roast: #2a1c15;
+  --crema: #f7f0e6;
+  --paper: #fffcf7;
+  --terracotta: #c4532f;
+  --terracotta-deep: #a6431f; /* AA text/button colour: 5.9:1 on paper */
+  --sunrise: #e2a33c;
+  --sunrise-soft: #f8e3bd;
+  --leaf: #3f6b45;
+  --leaf-soft: #e1ece0;
+  --ube: #6b4e8c;
+  --ube-soft: #ece5f3;
+  --bean: #6b5a4e; /* muted text: 6.4:1 on paper */
+  --line: #e6dccd;
+
+  /* Status */
+  --danger: #b42318;
+  --danger-soft: #fde8e6;
+  --warning: #8a5a00;
+  --warning-soft: #fdf0d5;
+  --info: #1f5f8b;
+  --info-soft: #e2eef7;
+
+  /* Semantic roles */
+  --background: var(--paper);
+  --foreground: var(--roast);
+  --surface: #ffffff;
+  --muted: var(--crema);
+  --muted-foreground: var(--bean);
+  --primary: var(--terracotta-deep);
+  --primary-foreground: var(--paper);
+  --accent: var(--sunrise);
+  --border: var(--line);
+  --ring: var(--terracotta-deep); /* focus ring: 5.9:1 on paper, above the 3:1 minimum */
+  --radius: 0.75rem;
+}
+
+@theme inline {
+  --color-roast: var(--roast);
+  --color-crema: var(--crema);
+  --color-paper: var(--paper);
+  --color-terracotta: var(--terracotta);
+  --color-terracotta-deep: var(--terracotta-deep);
+  --color-sunrise: var(--sunrise);
+  --color-sunrise-soft: var(--sunrise-soft);
+  --color-leaf: var(--leaf);
+  --color-leaf-soft: var(--leaf-soft);
+  --color-ube: var(--ube);
+  --color-ube-soft: var(--ube-soft);
+  --color-bean: var(--bean);
+  --color-line: var(--line);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+
+  --font-display: "Fraunces Variable", ui-serif, Georgia, serif;
+  --font-sans: "Instrument Sans Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: white;
+  }
+}
