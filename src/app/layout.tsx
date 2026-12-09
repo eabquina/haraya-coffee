@@ -10,7 +10,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: { default: "Haraya Coffee Co. — Brewed for what's next.", template: "%s · Haraya Coffee Co." },
   description: "Specialty coffee, Filipino merienda and catering from seven Haraya branches. Order ahead for pickup or delivery.",
-  metadataBase: new URL(process.env.SITE_URL ?? "https://haraya-coffee.bosslabs.sh"),
+  metadataBase: new URL(process.env.SITE_URL ?? "https://haraya-coffee-3.bosslabs.sh"),
 };
 
 export const viewport: Viewport = { themeColor: "#FFFCF7", width: "device-width", initialScale: 1 };

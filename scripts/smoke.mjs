@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 // Smoke test for the deployed Haraya Coffee Co. demo.
-// Usage: node scripts/smoke.mjs [baseUrl]   (default https://haraya-coffee.bosslabs.sh)
+// Usage: node scripts/smoke.mjs [baseUrl]   (default https://haraya-coffee-3.bosslabs.sh)
 // Exits non-zero if any check fails. Prints no secrets: the app needs none to be called.
 
-const BASE = (process.argv[2] || process.env.SMOKE_URL || "https://haraya-coffee.bosslabs.sh").replace(/\/$/, "");
+const BASE = (process.argv[2] || process.env.SMOKE_URL || "https://haraya-coffee-3.bosslabs.sh").replace(/\/$/, "");
 const results = [];
 
 async function check(name, fn) {
