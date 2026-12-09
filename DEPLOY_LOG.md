@@ -49,3 +49,56 @@
 
 ## Phase 6 — start: 2026-12-09T00:15:38Z
 - 2026-12-09T00:16:39Z: smoke test 16/16 passed against https://haraya-coffee-3.bosslabs.sh. 11 screenshots saved to docs/screenshots (public pages, staff sign-in with demo panel, owner dashboard, reports, inventory, cashier POS, catering pipeline, mobile home). Smoke and metadataBase defaults now point at haraya-coffee-3.
+- 2026-12-09T00:16:53Z: pushed 2873fae (get_repo_head matches). Redeploy dpl_5ln4dhhk queued at 2873fae, buildCache true.
+- 2026-12-09T00:22:15Z: dpl_5ln4dhhk READY at 2873fae (5m 22s). get_repo_head eabquina/haraya-coffee = 2873fae5ae07, same as the deployment. /api/health at 00:22:31Z: db ok, seeded true, migration 0000_init current. Smoke rerun 16/16 passed.
+
+## Phase 6 — end: 2026-12-09T00:22:59Z
+
+## Phase 7 — start: 2026-12-09T00:22:59Z
+
+### Final report
+
+| Phase | Start (UTC) | End (UTC) | Duration | Attempts / notes |
+|---|---|---|---|---|
+| 0 Preflight | 18:54:44 | 18:59:12 | 4m 28s | Connector signed out at first; stale connector processes restarted |
+| 1 Foundation | 18:59:12 | 19:23:14 | 24m 02s | 1 |
+| 2 Modules A–G | 19:23:14 | 19:35:32 | 12m 18s | 1; two bugs fixed during the local check |
+| 3 Checks | 19:35:32 | 19:36:03 | 31s | 1 |
+| 4 Repo, project, first deploy | 19:36:03 | 00:08:12 | 4h 32m 09s | Includes a 3h 52m 49s pause for a platform outage (19:38:47 → 23:31:36), then about 22 min of GitHub-connection and project-limit blocks. create_project tried 3 times (2 refused by the limit). 1 deploy. |
+| 5 Database | 00:08:12 | 00:15:38 | 7m 26s | create_database 1, redeploy 1 |
+| 6 Verify and ship | 00:15:38 | 00:22:59 | 7m 21s | Smoke 16/16 twice; screenshots retaken once (loading skeleton); redeploy 1 |
+
+Total from T0 18:54:44Z to Phase 7 start: about 5h 30m, with the pause not subtracted. About 4h 15m of that was spent waiting on platform faults.
+
+- Live: https://haraya-coffee-3.bosslabs.sh
+- Repo: https://github.com/eabquina/haraya-coffee
+- Deployed SHA: 2873fae5ae0746df0ae674733c210ed542e52862
+
+Builds (same app, all on cache setting shown):
+
+| Deployment | Commit | buildCache | Total | Install |
+|---|---|---|---|---|
+| dpl_aoo6x9fe | 7eaf953 | false | 14m 43s | 12m 39s |
+| dpl_oubdblt6 | 7eaf953 | true | 6m 47s | 4m 42s |
+| dpl_5ln4dhhk | 2873fae | true | 5m 22s | — |
+
+Install reused 0 of 504 packages even with the cache on.
+
+Demo roles (one click on /admin/login while DEMO_MODE=1; no passwords exist):
+
+| Name | Role | Lands on |
+|---|---|---|
+| Amihan Reyes | Owner | /admin |
+| Dakila Santos | HQ Operations | /admin |
+| Ligaya Cruz | Branch Manager (MKT) | /admin |
+| Tala Bautista | Cashier / Barista (MKT) | /admin/pos |
+| Bayani Garcia | Catering Sales | /admin/catering |
+
+Not done or not verified:
+- The project slug is haraya-coffee-3, not haraya-coffee. The server picked it, most likely because earlier refused create_project calls each reserved a slug (not confirmed).
+- The per-deployment URL (haraya-coffee-3-<id>.bosslabs.sh) returns 404. Only the production URL was verified.
+- Card payments are not real: online orders use the demo payment method.
+- The opt-in seed test (needs a throwaway database) was skipped in CI-style checks; seeding was verified locally and by health on the live site.
+- The dashboard's "today" figures are low early in the Manila day, because seeded history ends yesterday. This is expected and not a fault.
+- DEMO_MODE=1 lets anyone with the link sign in as any role, including Owner. Turn it off after the demo.
+- Smoke-test orders (MKT-005856, MKT-005857) and inquiry INQ-2026-00042 are in the live database.
